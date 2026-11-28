@@ -20,24 +20,34 @@ import { toast } from "react-toastify";
 // Animation Variants
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } },
+  show: { opacity: 1, y: 0, transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] } },
 };
 
-const staggerContainer = {
-  hidden: { opacity: 0 },
+const slideFromLeft = {
+  hidden: { opacity: 0, x: -44 },
   show: {
     opacity: 1,
-    transition: { staggerChildren: 0.15, delayChildren: 0.2 },
+    x: 0,
+    transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1], staggerChildren: 0.12, delayChildren: 0.1 },
+  },
+};
+
+const slideFromRight = {
+  hidden: { opacity: 0, x: 44 },
+  show: {
+    opacity: 1,
+    x: 0,
+    transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1], staggerChildren: 0.12, delayChildren: 0.15 },
   },
 };
 
 const itemVariant = {
-  hidden: { opacity: 0, y: 20, scale: 0.95 },
+  hidden: { opacity: 0, y: 20, scale: 0.96 },
   show: {
     opacity: 1,
     y: 0,
     scale: 1,
-    transition: { duration: 0.45, type: "spring", stiffness: 120 },
+    transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
@@ -101,16 +111,16 @@ export default function ContactSection() {
             variants={fadeUp}
             initial="hidden"
             whileInView="show"
-            viewport={{ once: true }}
+            viewport={{ once: false, amount: "some" }}
             className="bg-white shadow-xl rounded-xl p-6 sm:p-8 md:p-10 lg:p-12 border border-gray-100"
           >
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-14">
               {/* LEFT SIDE */}
               <motion.div
-                variants={staggerContainer}
+                variants={slideFromLeft}
                 initial="hidden"
                 whileInView="show"
-                viewport={{ once: true }}
+                viewport={{ once: false, amount: "some" }}
               >
                 <motion.h3
                   variants={itemVariant}
@@ -235,10 +245,10 @@ export default function ContactSection() {
 
               {/* RIGHT SIDE */}
               <motion.div
-                variants={staggerContainer}
+                variants={slideFromRight}
                 initial="hidden"
                 whileInView="show"
-                viewport={{ once: true }}
+                viewport={{ once: false, amount: "some" }}
               >
                 <motion.h3
                   variants={itemVariant}

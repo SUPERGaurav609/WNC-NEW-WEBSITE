@@ -1,4 +1,6 @@
 import React from "react";
+import ScrollReveal from "./ScrollReveal";
+import { getGridDirection } from "../utils/scrollDirection";
 
 export default function WorkingTogether() {
   const steps = [
@@ -49,7 +51,7 @@ export default function WorkingTogether() {
       <div className="w-full max-w-[1550px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16 relative z-10">
         
         {/* CENTERED HEADER (GREEN & WHITE WORKNEST THEME - MATCHING WEBSITE STYLE) */}
-        <div className="text-center mb-12 sm:mb-16">
+        <ScrollReveal direction="up" className="text-center mb-12 sm:mb-16">
           <div className="inline-flex items-center gap-2 text-xs sm:text-[13px] font-extrabold tracking-widest text-[#005c30] uppercase mb-2.5 bg-emerald-50/80 border border-emerald-200/60 px-3.5 py-1 rounded-full shadow-2xs">
             <span className="w-2 h-2 rounded-full bg-[#005c30] animate-pulse"></span>
             <span>WORKING TOGETHER</span>
@@ -59,7 +61,7 @@ export default function WorkingTogether() {
             From a first conversation <br className="hidden sm:inline" />
             to a <span className="text-[#005c30]">shared result.</span>
           </h2>
-        </div>
+        </ScrollReveal>
 
         {/* 4 PROCESS CARDS (CLEAN WHITE CARDS WITH VIBRANT GREEN ACCENTS) */}
         <div className="relative">
@@ -68,11 +70,16 @@ export default function WorkingTogether() {
           <div className="hidden lg:block absolute top-[60px] left-[10%] right-[10%] h-px bg-gradient-to-r from-emerald-500/10 via-[#005c30]/25 to-emerald-500/10 z-0 pointer-events-none"></div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-6 relative z-10">
-            {steps.map((step) => (
-              <div
+            {steps.map((step, index) => (
+              <ScrollReveal
                 key={step.number}
+                direction={getGridDirection(index, 4)}
+                delay={index * 0.08}
+                className="h-full"
+              >
+              <div
                 className="
-                  group relative
+                  h-full group relative
                   bg-[#fafcfa] hover:bg-white
                   border border-gray-100 hover:border-emerald-500/30
                   rounded-3xl p-7 sm:p-8
@@ -104,6 +111,7 @@ export default function WorkingTogether() {
                 {/* Bottom subtle green indicator line on hover */}
                 <div className="mt-6 pt-2 w-8 h-1 rounded-full bg-transparent group-hover:bg-[#005c30] transition-all duration-300"></div>
               </div>
+              </ScrollReveal>
             ))}
           </div>
 

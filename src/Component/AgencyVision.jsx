@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
+import ScrollReveal from "./ScrollReveal";
+import { getGridDirection } from "../utils/scrollDirection";
 
 // SMOOTH COUNT-UP COUNTER COMPONENT
 function Counter({ end, suffix = "", duration = 2200, isVisible }) {
@@ -83,7 +85,7 @@ export default function AgencyVision() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start mb-16 sm:mb-20">
           
           {/* LEFT COLUMN: "The Best [IT & Digital Agency] in Qatar" */}
-          <div className="lg:col-span-3 text-left">
+          <ScrollReveal direction="left" className="lg:col-span-3 text-left">
             <span className="text-xl sm:text-2xl md:text-3xl font-extrabold text-[#111827] block tracking-tight">
               The Best
             </span>
@@ -95,10 +97,10 @@ export default function AgencyVision() {
             <span className="text-xl sm:text-2xl md:text-3xl font-extrabold text-[#111827] block tracking-tight">
               in Qatar
             </span>
-          </div>
+          </ScrollReveal>
 
           {/* MIDDLE COLUMN: Headline, Paragraph & "READ MORE" Button */}
-          <div className="lg:col-span-7 text-left">
+          <ScrollReveal direction="up" delay={0.08} className="lg:col-span-7 text-left">
             <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[40px] font-extrabold text-[#111827] tracking-tight leading-[1.18] mb-5 sm:mb-6">
               New Vision For Web Design &amp; <br className="hidden sm:inline" />
               App Development in Qatar
@@ -115,14 +117,14 @@ export default function AgencyVision() {
               <span>READ MORE</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
-          </div>
+          </ScrollReveal>
 
           {/* RIGHT COLUMN: "(Est. in 2024)" */}
-          <div className="lg:col-span-2 text-left lg:text-right">
+          <ScrollReveal direction="right" delay={0.12} className="lg:col-span-2 text-left lg:text-right">
             <span className="text-xs sm:text-sm font-bold text-gray-400 tracking-wide">
               (Est. in 2024)
             </span>
-          </div>
+          </ScrollReveal>
 
         </div>
 
@@ -130,43 +132,49 @@ export default function AgencyVision() {
         <div ref={statsRef} className="pt-10 sm:pt-14 border-t border-gray-200/70">
           
           {/* Header */}
-          <div className="text-center mb-10 sm:mb-14">
+          <ScrollReveal direction="up" className="text-center mb-10 sm:mb-14">
             <span className="text-[11px] sm:text-xs font-extrabold tracking-widest text-[#076950] uppercase mb-2 block">
               OUR TRACK RECORD
             </span>
             <h3 className="text-2xl sm:text-3xl md:text-[38px] font-extrabold text-[#076950] tracking-tight">
               Empowering Businesses in Numbers
             </h3>
-          </div>
+          </ScrollReveal>
 
           {/* 6 Dark Navy Cards Grid (3 Columns x 2 Rows) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
             {trackRecordStats.map((item, index) => (
-              <div
+              <ScrollReveal
                 key={index}
-                className="
-                  group relative bg-[#0e192e] rounded-2xl p-6 sm:p-7 md:p-8
-                  flex flex-col justify-between min-h-[140px] sm:min-h-[160px]
-                  shadow-md hover:shadow-2xl hover:-translate-y-1.5
-                  border border-white/5 hover:border-emerald-500/20
-                  transition-all duration-300 cursor-default
-                "
+                direction={getGridDirection(index, 3)}
+                delay={(index % 3) * 0.08}
+                className="h-full"
               >
-                {/* Top-Left: Number with Count-Up in Vibrant Brand Emerald */}
-                <div className="text-3xl sm:text-4xl md:text-[42px] font-extrabold text-[#10b981] group-hover:text-[#34d399] tracking-tight leading-none mb-4 select-none transition-colors duration-200">
-                  <Counter
-                    end={item.target}
-                    suffix={item.suffix}
-                    duration={2200}
-                    isVisible={isVisible}
-                  />
-                </div>
+                <div
+                  className="
+                    h-full group relative bg-[#0e192e] rounded-2xl p-6 sm:p-7 md:p-8
+                    flex flex-col justify-between min-h-[140px] sm:min-h-[160px]
+                    shadow-md hover:shadow-2xl hover:-translate-y-1.5
+                    border border-white/5 hover:border-emerald-500/20
+                    transition-all duration-300 cursor-default
+                  "
+                >
+                  {/* Top-Left: Number with Count-Up in Vibrant Brand Emerald */}
+                  <div className="text-3xl sm:text-4xl md:text-[42px] font-extrabold text-[#10b981] group-hover:text-[#34d399] tracking-tight leading-none mb-4 select-none transition-colors duration-200">
+                    <Counter
+                      end={item.target}
+                      suffix={item.suffix}
+                      duration={2200}
+                      isVisible={isVisible}
+                    />
+                  </div>
 
-                {/* Bottom-Right: Label in Crisp White */}
-                <div className="text-white font-bold text-base sm:text-lg md:text-[19px] tracking-tight text-right self-end mt-auto leading-snug">
-                  {item.label}
+                  {/* Bottom-Right: Label in Crisp White */}
+                  <div className="text-white font-bold text-base sm:text-lg md:text-[19px] tracking-tight text-right self-end mt-auto leading-snug">
+                    {item.label}
+                  </div>
                 </div>
-              </div>
+              </ScrollReveal>
             ))}
           </div>
 

@@ -8,7 +8,13 @@
   font-family: 'Roboto', 'Roboto Variable', sans-serif;
 }
 
-/* Global font */
+/* Global font & prevent horizontal overflow during slide-in scroll animations without breaking sticky */
+html,
+body {
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: "Manrope", sans-serif;
   top: 0 !important;

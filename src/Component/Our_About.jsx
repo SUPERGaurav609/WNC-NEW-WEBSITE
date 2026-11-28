@@ -11,6 +11,8 @@ import {
   Eye,
   CheckCircle2,
 } from "lucide-react";
+import ScrollReveal from "./ScrollReveal";
+import { getGridDirection } from "../utils/scrollDirection";
 
 export default function AboutWorknest() {
   const whyChooseUs = [
@@ -73,7 +75,7 @@ export default function AboutWorknest() {
             1. ABOUT US OVERVIEW CARD
            ======================================================== */}
         <div className="mb-20 sm:mb-24">
-          <div className="text-center mb-10 sm:mb-12">
+          <ScrollReveal direction="up" className="text-center mb-10 sm:mb-12">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold uppercase tracking-wider mb-3">
               <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
               WHO WE ARE
@@ -84,9 +86,9 @@ export default function AboutWorknest() {
                 WorknestConnect
               </span>
             </h2>
-          </div>
+          </ScrollReveal>
 
-          <div className="bg-white rounded-3xl shadow-xl p-8 sm:p-10 md:p-12 border border-gray-100 relative overflow-hidden">
+          <ScrollReveal direction="up" delay={0.08} className="bg-white rounded-3xl shadow-xl p-8 sm:p-10 md:p-12 border border-gray-100 relative overflow-hidden">
             <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-[#076950] via-emerald-400 to-teal-400"></div>
             <div className="absolute -top-12 -right-12 w-48 h-48 bg-emerald-100/40 rounded-full blur-3xl pointer-events-none"></div>
 
@@ -106,7 +108,7 @@ export default function AboutWorknest() {
                 At Worknest Connect, we don&apos;t just deliver services — we partner with businesses in Doha to help them scale with confidence.
               </p>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
 
         {/* ========================================================
@@ -115,7 +117,8 @@ export default function AboutWorknest() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10 mb-24 sm:mb-28">
           
           {/* Mission Card - Dark Luxury Emerald */}
-          <div className="bg-gradient-to-br from-[#065e47] via-[#044a37] to-[#022e23] rounded-3xl p-8 sm:p-10 lg:p-12 text-white shadow-2xl relative overflow-hidden group border border-emerald-500/20 flex flex-col justify-between">
+          <ScrollReveal direction="left" className="h-full">
+          <div className="h-full bg-gradient-to-br from-[#065e47] via-[#044a37] to-[#022e23] rounded-3xl p-8 sm:p-10 lg:p-12 text-white shadow-2xl relative overflow-hidden group border border-emerald-500/20 flex flex-col justify-between">
             <div className="absolute -top-20 -right-20 w-64 h-64 bg-emerald-400/15 rounded-full blur-3xl pointer-events-none"></div>
 
             <div>
@@ -148,9 +151,11 @@ export default function AboutWorknest() {
               </p>
             </div>
           </div>
+          </ScrollReveal>
 
           {/* Vision Card - Crisp White with Emerald Accents */}
-          <div className="bg-white rounded-3xl p-8 sm:p-10 lg:p-12 shadow-2xl border-2 border-emerald-100 hover:border-emerald-300 transition-all duration-300 relative overflow-hidden group flex flex-col justify-between">
+          <ScrollReveal direction="right" delay={0.1} className="h-full">
+          <div className="h-full bg-white rounded-3xl p-8 sm:p-10 lg:p-12 shadow-2xl border-2 border-emerald-100 hover:border-emerald-300 transition-all duration-300 relative overflow-hidden group flex flex-col justify-between">
             <div className="absolute -top-20 -right-20 w-64 h-64 bg-emerald-50 rounded-full blur-3xl pointer-events-none"></div>
 
             <div>
@@ -180,6 +185,7 @@ export default function AboutWorknest() {
               </p>
             </div>
           </div>
+          </ScrollReveal>
 
         </div>
 
@@ -187,7 +193,7 @@ export default function AboutWorknest() {
             3. WHY CHOOSE WORKNESTCONNECT? (REDESIGNED SECTION)
            ======================================================== */}
         <div className="mb-20 sm:mb-24">
-          <div className="text-center mb-12 sm:mb-16">
+          <ScrollReveal direction="up" className="text-center mb-12 sm:mb-16">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold uppercase tracking-wider mb-3">
               <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
               YOUR STRATEGIC ADVANTAGE
@@ -208,16 +214,21 @@ export default function AboutWorknest() {
             <p className="text-base sm:text-lg md:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed font-normal">
               WorknestConnect is more than a service provider — we are your long-term business partner. We offer end-to-end solutions that help companies in Qatar work smarter, reduce costs, and grow confidently.
             </p>
-          </div>
+          </ScrollReveal>
 
           {/* 7 Core Advantage Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {whyChooseUs.map((item, index) => {
               const IconComponent = item.icon;
               return (
-                <div
+                <ScrollReveal
                   key={index}
-                  className="bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-md hover:shadow-2xl transition-all duration-300 border border-gray-100 hover:border-emerald-300 group flex flex-col justify-between hover:-translate-y-1.5 relative overflow-hidden"
+                  direction={getGridDirection(index, 3)}
+                  delay={(index % 3) * 0.08}
+                  className="h-full"
+                >
+                <div
+                  className="h-full bg-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 shadow-md hover:shadow-2xl transition-all duration-300 border border-gray-100 hover:border-emerald-300 group flex flex-col justify-between hover:-translate-y-1.5 relative overflow-hidden"
                 >
                   <div className="flex items-center justify-between mb-5">
                     <span className="text-xs font-extrabold tracking-wider text-[#076950] bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200/50">
@@ -237,6 +248,7 @@ export default function AboutWorknest() {
                     </p>
                   </div>
                 </div>
+                </ScrollReveal>
               );
             })}
           </div>

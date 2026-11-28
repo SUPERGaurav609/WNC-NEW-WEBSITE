@@ -1,6 +1,8 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
+import ScrollReveal from "./ScrollReveal";
+import { getGridDirection } from "../utils/scrollDirection";
 
 export default function AboutBrands() {
   // 12 top client brand logos with custom calibrated scales for prominent visibility
@@ -27,7 +29,7 @@ export default function AboutBrands() {
       <div className="w-full max-w-[1550px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16 relative z-10">
         
         {/* HEADER: LEFT-ALIGNED HEADLINE & RIGHT-ALIGNED "MEET OUR CLIENTS" LINK */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12 sm:mb-16">
+        <ScrollReveal direction="up" className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12 sm:mb-16">
           <div className="text-left">
             <div className="inline-flex items-center gap-2 text-xs sm:text-[13px] font-extrabold tracking-widest text-[#076950] uppercase mb-2.5">
               <span className="w-2 h-2 rounded-full bg-[#076950]"></span>
@@ -51,13 +53,18 @@ export default function AboutBrands() {
               <ArrowRight className="w-4 h-4" />
             </span>
           </Link>
-        </div>
+        </ScrollReveal>
 
         {/* 6x2 CLIENT LOGOS GRID (PROMINENT, ENLARGED, HIGH-CLARITY DISPLAY) */}
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 sm:gap-5 lg:gap-6">
           {clientLogos.map((client, index) => (
-            <div
+            <ScrollReveal
               key={index}
+              direction={getGridDirection(index, 3)}
+              delay={(index % 6) * 0.05}
+              className="h-full"
+            >
+            <div
               className="
                 bg-white rounded-2xl sm:rounded-3xl border border-gray-200/90 hover:border-[#076950]/50
                 shadow-xs hover:shadow-xl hover:-translate-y-1.5
@@ -78,6 +85,7 @@ export default function AboutBrands() {
                 />
               </div>
             </div>
+            </ScrollReveal>
           ))}
         </div>
 

@@ -1,4 +1,5 @@
 import React from 'react';
+import ScrollReveal from './ScrollReveal';
 
 const LogoSlider = () => {
   const logos = [
@@ -52,7 +53,7 @@ const LogoSlider = () => {
       {/* 3. Subtle Cyber Line Accents */}
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-emerald-500/20 to-transparent"></div>
 
-      <div className="w-full max-w-[1550px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16 relative z-10 mb-10 sm:mb-14 text-center">
+      <ScrollReveal direction="up" className="w-full max-w-[1550px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16 relative z-10 mb-10 sm:mb-14 text-center">
         {/* Modern Pill Badge */}
         <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-emerald-200/80 shadow-xs mb-3.5">
           <span className="w-2 h-2 rounded-full bg-[#076950] animate-pulse"></span>
@@ -70,10 +71,10 @@ const LogoSlider = () => {
         <p className="text-gray-600 text-xs sm:text-sm md:text-base max-w-2xl mx-auto font-normal leading-relaxed">
           From fast-growing startups to established institutions, we empower organizations across Doha and the GCC with transformative digital craftsmanship.
         </p>
-      </div>
+      </ScrollReveal>
 
       {/* Infinite Logo Marquee with Seamless Left/Right Edge Fades */}
-      <div className="w-full overflow-hidden relative">
+      <ScrollReveal direction="zoom" delay={0.1} className="w-full overflow-hidden relative">
         {/* Left Smooth Fade Mask */}
         <div className="absolute left-0 top-0 bottom-0 w-20 sm:w-36 md:w-48 bg-gradient-to-r from-[#faf8f5] via-[#faf8f5]/80 to-transparent z-10 pointer-events-none"></div>
 
@@ -99,7 +100,7 @@ const LogoSlider = () => {
             </div>
           ))}
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   );
 };

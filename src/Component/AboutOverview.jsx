@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
+import ScrollReveal from "./ScrollReveal";
 
 export default function AboutOverview() {
   return (
@@ -15,7 +16,7 @@ export default function AboutOverview() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           
           {/* LEFT COLUMN: TAG & BOLD HEADLINE (COMPACT REFINED TYPOGRAPHY) */}
-          <div className="lg:col-span-5 text-left">
+          <ScrollReveal direction="left" className="lg:col-span-5 text-left">
             <div className="inline-flex items-center gap-2 text-[10.5px] sm:text-[11.5px] font-extrabold tracking-widest text-[#076950] uppercase mb-2">
               <span className="w-1.5 h-1.5 rounded-full bg-[#076950]"></span>
               <span>ABOUT WORKNEST</span>
@@ -25,10 +26,10 @@ export default function AboutOverview() {
               Making the complex <br className="hidden sm:inline" />
               feel connected.
             </h2>
-          </div>
+          </ScrollReveal>
 
           {/* RIGHT COLUMN: PARAGRAPHS, COMPACT STAT CARDS & EXPLORE SERVICES LINK */}
-          <div className="lg:col-span-7 text-left">
+          <ScrollReveal direction="right" delay={0.1} className="lg:col-span-7 text-left">
             <p className="text-gray-700 text-xs sm:text-sm md:text-[14.5px] leading-relaxed mb-3 font-normal">
               Since 2024, Worknest Connect has worked across design, development and digital services in Qatar. Our work connects visual identity with the websites, applications, content and experiences that bring a brand to life.
             </p>
@@ -70,7 +71,7 @@ export default function AboutOverview() {
                 <ArrowRight className="w-3.5 h-3.5" />
               </span>
             </Link>
-          </div>
+          </ScrollReveal>
 
         </div>
       </div>

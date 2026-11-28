@@ -29,6 +29,8 @@ import {
 } from "lucide-react";
 import Footer from "../Component/Footer";
 import TransformBussnation from "../Component/TransformBussnation";
+import ScrollReveal from "../Component/ScrollReveal";
+import { getGridDirection } from "../utils/scrollDirection";
 
 const Project = () => {
   const [visibleProjects, setVisibleProjects] = useState(6);
@@ -871,7 +873,7 @@ const Project = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             
             {/* LEFT COLUMN: Badge, Heading, Subtitle & Action Buttons */}
-            <div className="lg:col-span-6 text-left">
+            <ScrollReveal direction="left" className="lg:col-span-6 text-left">
               {/* Tag / Badge Pill */}
               <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-white text-[11px] sm:text-xs font-bold tracking-wider uppercase mb-5 shadow-sm">
                 <span className="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
@@ -905,10 +907,10 @@ const Project = () => {
                   Browse projects
                 </a>
               </div>
-            </div>
+            </ScrollReveal>
 
             {/* RIGHT COLUMN: 3 Layered Floating Project Displays (Artisans-style Composition) */}
-            <div className="lg:col-span-6 w-full">
+            <ScrollReveal direction="right" delay={0.1} className="lg:col-span-6 w-full">
               <div className="relative w-full h-[380px] sm:h-[450px] lg:h-[500px] flex items-center justify-center select-none">
                 {/* Ambient Backlight Glow for Mockups */}
                 <div className="absolute inset-4 bg-gradient-to-tr from-emerald-400/20 via-teal-300/15 to-transparent rounded-full blur-3xl pointer-events-none"></div>
@@ -989,7 +991,7 @@ const Project = () => {
                 </div>
 
               </div>
-            </div>
+            </ScrollReveal>
 
           </div>
         </div>
@@ -1000,7 +1002,7 @@ const Project = () => {
         <div className="w-full max-w-[1550px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 md:gap-6 lg:gap-8">
             {stats.map((stat, index) => (
-              <div key={index} className="group relative">
+              <ScrollReveal key={index} direction={getGridDirection(index, 4)} delay={index * 0.08} className="group relative h-full">
                 <div className="bg-white rounded-lg sm:rounded-xl lg:rounded-2xl p-3 sm:p-4 md:p-5 lg:p-6 text-center shadow-md sm:shadow-lg hover:shadow-xl lg:hover:shadow-2xl transition-all duration-300 border border-green-100 hover:border-green-200 h-full flex flex-col justify-center">
                   <div
                     className={`inline-flex p-2 sm:p-3 rounded-lg sm:rounded-xl bg-gradient-to-r ${stat.color} mb-2 sm:mb-3 lg:mb-4 shadow-md mx-auto`}
@@ -1012,7 +1014,7 @@ const Project = () => {
                   </div>
                   <div className="text-xs sm:text-sm lg:text-base text-gray-600 font-medium leading-tight">{stat.label}</div>
                 </div>
-              </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>
@@ -1021,7 +1023,7 @@ const Project = () => {
       {/* Technologies Section - Green Cards */}
       <section className="py-8 sm:py-12 md:py-14 lg:py-16 bg-gradient-to-b from-green-50 to-white">
         <div className="w-full max-w-[1550px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16">
-          <div className="text-center mb-6 sm:mb-8 md:mb-10 lg:mb-12">
+          <ScrollReveal direction="up" className="text-center mb-6 sm:mb-8 md:mb-10 lg:mb-12">
             <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900 mb-2 sm:mb-3 md:mb-4">
               <span className="bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent">
                 Tech Stack
@@ -1032,12 +1034,17 @@ const Project = () => {
               We master cutting-edge technologies to build scalable and
               future-proof solutions
             </p>
-          </div>
+          </ScrollReveal>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-5 lg:gap-6">
             {technologies.map((tech, index) => (
-              <div
+              <ScrollReveal
                 key={index}
+                direction={getGridDirection(index, 4)}
+                delay={(index % 4) * 0.06}
+                className="h-full"
+              >
+              <div
                 className="group bg-white rounded-lg sm:rounded-xl p-3 sm:p-4 md:p-5 shadow-md hover:shadow-lg lg:hover:shadow-xl transition-all duration-300 border border-green-100 hover:border-green-200 flex flex-col h-full"
               >
                 <div className="flex flex-col sm:flex-row items-start sm:items-center mb-3 sm:mb-4">
@@ -1065,6 +1072,7 @@ const Project = () => {
                   </div>
                 </div>
               </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>
@@ -1077,7 +1085,7 @@ const Project = () => {
       <section id="projects" className="py-12 sm:py-16 md:py-20 bg-gradient-to-b from-white via-green-50/20 to-white">
         <div className="w-full max-w-[1550px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16">
           {/* Section Header */}
-          <div className="text-center mb-8 sm:mb-12">
+          <ScrollReveal direction="up" className="text-center mb-8 sm:mb-12">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold uppercase tracking-wider mb-3">
               <span className="w-2 h-2 rounded-full bg-emerald-600"></span>
               PORTFOLIO SHOWCASE
@@ -1091,7 +1099,7 @@ const Project = () => {
             <p className="text-sm sm:text-base md:text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed font-light">
               Explore our curated selection of innovative projects delivered for our clients across Qatar and the region.
             </p>
-          </div>
+          </ScrollReveal>
 
           {/* Filter Pills & Search Bar (Exact Artisans Style) */}
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10 pb-4 border-b border-gray-100">
@@ -1160,11 +1168,11 @@ const Project = () => {
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10 lg:gap-12">
-              {filteredProjects.slice(0, visibleProjects).map((project) => (
+              {filteredProjects.slice(0, visibleProjects).map((project, idx) => (
+                <ScrollReveal key={project.id} direction={getGridDirection(idx, 2)} delay={(idx % 2) * 0.08} className="h-full">
                 <div
-                  key={project.id}
                   onClick={() => openProjectModal(project)}
-                  className="group cursor-pointer flex flex-col"
+                  className="group cursor-pointer flex flex-col h-full"
                 >
                   {/* Project Mockup Card / Image */}
                   <div className="relative w-full aspect-[16/10] sm:aspect-[16/10] rounded-2xl sm:rounded-3xl overflow-hidden bg-gray-100 border border-gray-200/80 shadow-md group-hover:shadow-2xl group-hover:border-emerald-300 transition-all duration-500">
@@ -1213,6 +1221,7 @@ const Project = () => {
                     </p>
                   </div>
                 </div>
+                </ScrollReveal>
               ))}
             </div>
           )}
@@ -1235,7 +1244,7 @@ const Project = () => {
       {/* Achievements Section - Green Cards */}
       <section className="py-8 sm:py-12 md:py-14 lg:py-16 bg-white">
         <div className="w-full max-w-[1550px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16">
-          <div className="text-center mb-6 sm:mb-8 md:mb-10 lg:mb-12">
+          <ScrollReveal direction="up" className="text-center mb-6 sm:mb-8 md:mb-10 lg:mb-12">
             <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900 mb-2 sm:mb-3 md:mb-4">
               Our{" "}
               <span className="bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent">
@@ -1246,12 +1255,12 @@ const Project = () => {
               Recognition and milestones that showcase our commitment to
               excellence
             </p>
-          </div>
+          </ScrollReveal>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-5 lg:gap-6">
             {achievements.map((achievement, index) => (
+              <ScrollReveal key={index} direction={getGridDirection(index, 4)} delay={index * 0.08} className="h-full">
               <div
-                key={index}
                 className="group bg-gradient-to-br from-green-50 to-emerald-50 rounded-lg sm:rounded-xl lg:rounded-2xl p-3 sm:p-4 md:p-5 lg:p-6 shadow-md sm:shadow-lg hover:shadow-xl lg:hover:shadow-2xl transition-all duration-300 border border-green-200 flex flex-col h-full"
               >
                 <div className="inline-flex p-2 sm:p-3 rounded-lg sm:rounded-xl mb-3 sm:mb-4">
@@ -1270,6 +1279,7 @@ const Project = () => {
                   <CheckCircle className="text-green-500" size={16} />
                 </div>
               </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>
@@ -1279,7 +1289,7 @@ const Project = () => {
       {/* Process Section - Green Timeline */}
       <section className="py-8 sm:py-12 md:py-14 lg:py-16 bg-gradient-to-b from-green-50 to-white">
         <div className="w-full max-w-[1550px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16">
-          <div className="text-center mb-6 sm:mb-8 md:mb-10 lg:mb-12">
+          <ScrollReveal direction="up" className="text-center mb-6 sm:mb-8 md:mb-10 lg:mb-12">
             <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900 mb-2 sm:mb-3 md:mb-4">
               Our Project{" "}
               <span className="bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent">
@@ -1289,7 +1299,7 @@ const Project = () => {
             <p className="text-xs sm:text-sm md:text-base lg:text-lg text-gray-600 max-w-xs sm:max-w-lg md:max-w-2xl lg:max-w-3xl mx-auto leading-relaxed px-2 sm:px-0">
               A systematic approach that ensures successful project delivery
             </p>
-          </div>
+          </ScrollReveal>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 md:gap-7 lg:gap-8">
             {[
@@ -1323,7 +1333,7 @@ const Project = () => {
                 color: "from-green-600 to-emerald-600",
               },
             ].map((process, index) => (
-              <div key={index} className="relative group">
+              <ScrollReveal key={index} direction={getGridDirection(index, 4)} delay={index * 0.08} className="relative group h-full">
                 <div className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-lg sm:rounded-xl lg:rounded-2xl p-3 sm:p-4 md:p-5 lg:p-6 shadow-md sm:shadow-lg hover:shadow-xl lg:hover:shadow-2xl transition-all duration-300 border border-green-200 hover:border-green-300 h-full flex flex-col">
                   <div className="inline-flex p-2 sm:p-3 lg:p-4 rounded-lg sm:rounded-xl mb-3 sm:mb-4 lg:mb-6">
                     <process.icon className="text-lg sm:text-xl lg:text-2xl text-green-600" />
@@ -1341,7 +1351,7 @@ const Project = () => {
                     <div className="w-4 lg:w-6 h-0.5 bg-gradient-to-r from-green-300 to-emerald-300 group-hover:from-green-400 group-hover:to-emerald-400 transition-all"></div>
                   </div>
                 )}
-              </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>

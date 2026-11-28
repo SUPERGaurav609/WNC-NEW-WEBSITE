@@ -1,5 +1,6 @@
 import React from "react";
 import { User } from "lucide-react";
+import ScrollReveal from "./ScrollReveal";
 
 export default function OrgChart() {
   const departments = [
@@ -47,25 +48,25 @@ export default function OrgChart() {
     <div className="w-full min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <div className="text-center mb-10">
+        <ScrollReveal direction="up" className="text-center mb-10">
           <h2 className="text-3xl md:text-4xl font-extrabold text-gray-800 mb-1">
             Organization Structure
           </h2>
           <p className="text-gray-600 font-medium">Our Team Hierarchy</p>
-        </div>
+        </ScrollReveal>
 
         {/* Founder */}
-        <div className="flex flex-col items-center mb-6">
+        <ScrollReveal direction="zoom" className="flex flex-col items-center mb-6">
           <NodeCard title="Founder" iconSize={28} cardSize={14} />
-        </div>
+        </ScrollReveal>
 
         {/* Connector Line to MD */}
         <ConnectorLine height="h-12" />
 
         {/* Managing Director */}
-        <div className="flex flex-col items-center mb-6">
+        <ScrollReveal direction="zoom" delay={0.08} className="flex flex-col items-center mb-6">
           <NodeCard title="Managing Director" iconSize={24} cardSize={12} />
-        </div>
+        </ScrollReveal>
 
         {/* Connector Line from MD to Departments */}
         <ConnectorLine height="h-12" />
@@ -95,7 +96,14 @@ export default function OrgChart() {
         {/* Departments Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 max-w-7xl mx-auto">
           {departments.map((dept, index) => (
-            <DepartmentCard key={index} title={dept.title} roles={dept.roles} />
+            <ScrollReveal
+              key={index}
+              direction={index < 2 ? "left" : index > 2 ? "right" : "up"}
+              delay={index * 0.06}
+              className="h-full"
+            >
+              <DepartmentCard title={dept.title} roles={dept.roles} />
+            </ScrollReveal>
           ))}
         </div>
       </div>

@@ -2,6 +2,8 @@ import React, { useState, useEffect, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Footer from "../Component/Footer";
 import TransformBussnation from "../Component/TransformBussnation";
+import ScrollReveal from "../Component/ScrollReveal";
+import { getGridDirection } from "../utils/scrollDirection";
 import {
   TrendingUp,
   Settings,
@@ -179,7 +181,7 @@ const CareersPage = () => {
 
         {/* Main Hero Container */}
         <div className="relative z-10 w-full max-w-[1550px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16">
-          <div className="max-w-3xl text-left">
+          <ScrollReveal direction="left" className="max-w-3xl text-left">
             {/* Pill Badge */}
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/12 backdrop-blur-md border border-white/20 text-white text-[11px] sm:text-xs font-bold tracking-wider uppercase mb-6 shadow-sm">
               <span className="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
@@ -215,7 +217,7 @@ const CareersPage = () => {
               </a>
             </div>
 
-          </div>
+          </ScrollReveal>
         </div>
       </header>
 
@@ -232,7 +234,7 @@ const CareersPage = () => {
         <div className="w-full max-w-[1550px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16 relative z-10">
           
           {/* Header */}
-          <div className="text-center mb-12 sm:mb-16 max-w-2xl mx-auto">
+          <ScrollReveal direction="up" className="text-center mb-12 sm:mb-16 max-w-2xl mx-auto">
             <div className="inline-flex items-center gap-2 text-xs sm:text-[13px] font-extrabold tracking-widest text-[#076950] uppercase mb-2.5">
               <span className="w-2 h-2 rounded-full bg-[#076950]"></span>
               <span>SPECIALIZED DIVISIONS</span>
@@ -245,15 +247,20 @@ const CareersPage = () => {
             <p className="text-gray-600 text-xs sm:text-sm md:text-base leading-relaxed font-normal">
               At Worknest Connect, our strength comes from five multidisciplinary teams working collaboratively to deliver end-to-end digital solutions for businesses in Qatar.
             </p>
-          </div>
+          </ScrollReveal>
 
           {/* 5 Teams Cards Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
             {teams.map((team, index) => (
-              <div
+              <ScrollReveal
                 key={index}
+                direction={getGridDirection(index, 3)}
+                delay={(index % 3) * 0.08}
+                className="h-full"
+              >
+              <div
                 className="
-                  group relative bg-white rounded-2xl p-6 sm:p-8
+                  h-full group relative bg-white rounded-2xl p-6 sm:p-8
                   border border-gray-100 hover:border-emerald-500/40
                   shadow-xs hover:shadow-xl hover:-translate-y-1.5
                   flex flex-col justify-between
@@ -296,6 +303,7 @@ const CareersPage = () => {
                   </div>
                 </div>
               </div>
+              </ScrollReveal>
             ))}
           </div>
 
@@ -312,7 +320,7 @@ const CareersPage = () => {
         <div className="w-full max-w-[1550px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16 relative z-10">
           
           {/* Header */}
-          <div className="text-center mb-12 sm:mb-16 max-w-2xl mx-auto">
+          <ScrollReveal direction="up" className="text-center mb-12 sm:mb-16 max-w-2xl mx-auto">
             <div className="inline-flex items-center gap-2 text-xs sm:text-[13px] font-extrabold tracking-widest text-[#076950] uppercase mb-2.5">
               <span className="w-2 h-2 rounded-full bg-[#076950]"></span>
               <span>LIFE AT WORKNEST</span>
@@ -325,15 +333,15 @@ const CareersPage = () => {
             <p className="text-gray-600 text-xs sm:text-sm md:text-base leading-relaxed font-normal">
               We provide an empowering culture, industry-leading compensation, and real opportunities for continuous career growth in Doha.
             </p>
-          </div>
+          </ScrollReveal>
 
           {/* 4 Benefit Cards Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {benefits.map((item, index) => (
+              <ScrollReveal key={index} direction={getGridDirection(index, 4)} delay={index * 0.08} className="h-full">
               <div
-                key={index}
                 className="
-                  group bg-[#fcfbf9] rounded-2xl p-6 sm:p-7
+                  h-full group bg-[#fcfbf9] rounded-2xl p-6 sm:p-7
                   border border-gray-100 hover:border-emerald-500/40
                   shadow-xs hover:shadow-lg hover:-translate-y-1.5
                   text-left transition-all duration-300
@@ -354,6 +362,7 @@ const CareersPage = () => {
                   {item.description}
                 </p>
               </div>
+              </ScrollReveal>
             ))}
           </div>
 

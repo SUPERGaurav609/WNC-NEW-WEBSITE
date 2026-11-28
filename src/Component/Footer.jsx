@@ -15,6 +15,7 @@ import {
 import { FaXTwitter } from "react-icons/fa6";
 import axios from "axios";
 import { toast } from "react-toastify";
+import ScrollReveal from "./ScrollReveal";
 
 const Footer = () => {
   const [formData, setFormData] = useState({
@@ -167,7 +168,7 @@ const Footer = () => {
           {/* ====================================================
               COLUMN 1 (Left): White Callout Card + Social Pills
              ==================================================== */}
-          <div className="lg:col-span-4 flex flex-col justify-between">
+          <ScrollReveal direction="left" margin="0px" className="lg:col-span-4 flex flex-col justify-between">
             {/* White Callout Card */}
             <div className="bg-white text-gray-900 rounded-2xl sm:rounded-3xl p-7 sm:p-9 lg:p-10 shadow-2xl relative group transition-all duration-300 hover:shadow-emerald-950/40 border border-white text-center sm:text-left">
               <div className="flex flex-col sm:flex-row items-center justify-between gap-5 mb-6 sm:mb-10">
@@ -206,12 +207,12 @@ const Footer = () => {
                 ))}
               </div>
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* ====================================================
               COLUMN 2: Services
              ==================================================== */}
-          <div className="lg:col-span-2 text-center sm:text-left">
+          <ScrollReveal direction="up" delay={0.08} margin="0px" className="lg:col-span-2 text-center sm:text-left">
             <div className="flex items-center justify-center sm:justify-start gap-2 mb-6">
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
               <h4 className="text-base sm:text-lg font-bold text-white tracking-wide">
@@ -230,12 +231,12 @@ const Footer = () => {
                 </li>
               ))}
             </ul>
-          </div>
+          </ScrollReveal>
 
           {/* ====================================================
               COLUMN 3: Quick Links
              ==================================================== */}
-          <div className="lg:col-span-2 text-center sm:text-left">
+          <ScrollReveal direction="up" delay={0.14} margin="0px" className="lg:col-span-2 text-center sm:text-left">
             <div className="flex items-center justify-center sm:justify-start gap-2 mb-6">
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
               <h4 className="text-base sm:text-lg font-bold text-white tracking-wide">
@@ -254,12 +255,12 @@ const Footer = () => {
                 </li>
               ))}
             </ul>
-          </div>
+          </ScrollReveal>
 
           {/* ====================================================
               COLUMN 4: Contact Us + Mini Direct Enquiry Form
              ==================================================== */}
-          <div className="lg:col-span-4 flex flex-col text-center sm:text-left">
+          <ScrollReveal direction="right" delay={0.16} margin="0px" className="lg:col-span-4 flex flex-col text-center sm:text-left">
             <div className="flex items-center justify-center sm:justify-start gap-2 mb-5">
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
               <h4 className="text-base sm:text-lg font-bold text-white tracking-wide">
@@ -379,14 +380,14 @@ const Footer = () => {
                 {isSubmitting ? "Sending..." : "Send Message"}
               </button>
             </form>
-          </div>
+          </ScrollReveal>
 
         </div>
 
         {/* ========================================================
             FOOTER BOTTOM BAR
            ======================================================== */}
-        <div className="pt-8 sm:pt-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
+        <ScrollReveal direction="up" margin="0px" className="pt-8 sm:pt-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-400">
           <p className="text-center sm:text-left">
             © {new Date().getFullYear()} WorknestConnect. All rights reserved.
           </p>
@@ -401,7 +402,7 @@ const Footer = () => {
             <span>•</span>
             <span className="text-emerald-400 font-medium">#TeamWorknestConnect</span>
           </div>
-        </div>
+        </ScrollReveal>
 
       </div>
     </footer>

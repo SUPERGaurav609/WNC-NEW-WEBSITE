@@ -2,6 +2,7 @@ import axios from "axios";
 import { useState } from "react";
 import { FaTimes } from "react-icons/fa";
 import { toast } from "react-toastify";
+import ScrollReveal from "./ScrollReveal";
 
 function TransformBussnation() {
   const api_url = import.meta.env.VITE_API_URL;
@@ -57,7 +58,7 @@ function TransformBussnation() {
           <div className="absolute -bottom-32 -right-32 w-80 h-80 bg-black/25 rounded-full blur-3xl"></div>
         </div>
 
-        <div className="w-full max-w-[1550px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16 text-center relative z-10">
+        <ScrollReveal direction="up" className="w-full max-w-[1550px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16 text-center relative z-10">
           
           {/* Top Badge with Pulsing Dot */}
           <div className="inline-flex items-center gap-1.5 text-emerald-300 text-[10.5px] sm:text-xs font-extrabold tracking-widest uppercase mb-2.5">
@@ -109,7 +110,7 @@ function TransformBussnation() {
           <p className="text-[11px] sm:text-xs text-emerald-200/70 font-medium mt-6 sm:mt-8 tracking-wide">
             Based in Doha, Qatar · Worknest Connect · Established 2024
           </p>
-        </div>
+        </ScrollReveal>
       </section>
 
       {/* ========================================================

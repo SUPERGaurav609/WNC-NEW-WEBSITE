@@ -18,6 +18,8 @@ import {
 } from "lucide-react";
 import Footer from "../Component/Footer";
 import TransformBussnation from "../Component/TransformBussnation";
+import ScrollReveal from "../Component/ScrollReveal";
+import { getGridDirection } from "../utils/scrollDirection";
 
 export default function DigitalMarketing() {
   // State for Section 3: Interactive Topics Navigator (11 Topics)
@@ -282,7 +284,7 @@ export default function DigitalMarketing() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             
             {/* LEFT COLUMN: Badge, Heading, Subtitle & Buttons */}
-            <div className="lg:col-span-7 text-left">
+            <ScrollReveal direction="left" className="lg:col-span-7 text-left">
               {/* Tag / Badge Pill */}
               <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-white text-[11px] sm:text-xs font-bold tracking-wider uppercase mb-4 shadow-sm">
                 <span className="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
@@ -316,10 +318,10 @@ export default function DigitalMarketing() {
                   Explore scope
                 </a>
               </div>
-            </div>
+            </ScrollReveal>
 
             {/* RIGHT COLUMN: Mockup Image Card (Sharp corner radius none + shadow) */}
-            <div className="lg:col-span-5 w-full">
+            <ScrollReveal direction="right" delay={0.1} className="lg:col-span-5 w-full">
               <div className="relative group">
                 <div className="absolute -inset-2 bg-gradient-to-tr from-emerald-400/25 via-teal-300/20 to-transparent rounded-none blur-2xl pointer-events-none group-hover:scale-105 transition-transform duration-500"></div>
 
@@ -334,7 +336,7 @@ export default function DigitalMarketing() {
                   </div>
                 </div>
               </div>
-            </div>
+            </ScrollReveal>
 
           </div>
         </div>
@@ -352,23 +354,30 @@ export default function DigitalMarketing() {
         </div>
 
         <div className="relative z-10 w-full max-w-[1550px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16 text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-xs sm:text-[13px] font-extrabold tracking-widest text-[#005c30] uppercase mb-4 shadow-2xs">
-            <span className="w-2 h-2 rounded-full bg-[#005c30] animate-pulse"></span>
-            <span>INCLUDED IN THE SCOPE DISCUSSION</span>
-          </div>
+          <ScrollReveal direction="up">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-xs sm:text-[13px] font-extrabold tracking-widest text-[#005c30] uppercase mb-4 shadow-2xs">
+              <span className="w-2 h-2 rounded-full bg-[#005c30] animate-pulse"></span>
+              <span>INCLUDED IN THE SCOPE DISCUSSION</span>
+            </div>
 
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#111827] tracking-tight leading-[1.2] max-w-2xl mx-auto mb-12 sm:mb-14 font-['Manrope']">
-            What&apos;s included <br className="hidden sm:inline" />
-            in your <span className="text-[#005c30]">project scope?</span>
-          </h2>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#111827] tracking-tight leading-[1.2] max-w-2xl mx-auto mb-12 sm:mb-14 font-['Manrope']">
+              What&apos;s included <br className="hidden sm:inline" />
+              in your <span className="text-[#005c30]">project scope?</span>
+            </h2>
+          </ScrollReveal>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 text-left">
             {scopeItems.map((item, index) => {
               const IconComp = item.icon;
               return (
-                <div
+                <ScrollReveal
                   key={index}
-                  className="bg-white rounded-none p-7 sm:p-9 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 group border border-gray-100 hover:border-emerald-500/40 relative overflow-hidden flex flex-col justify-between"
+                  direction={getGridDirection(index, 3)}
+                  delay={index * 0.08}
+                  className="h-full"
+                >
+                <div
+                  className="h-full bg-white rounded-none p-7 sm:p-9 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 group border border-gray-100 hover:border-emerald-500/40 relative overflow-hidden flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-6">
@@ -391,6 +400,7 @@ export default function DigitalMarketing() {
 
                   <div className="mt-6 pt-2 w-8 h-1 rounded-full bg-transparent group-hover:bg-[#005c30] transition-all duration-300"></div>
                 </div>
+                </ScrollReveal>
               );
             })}
           </div>
@@ -406,24 +416,31 @@ export default function DigitalMarketing() {
         
         <div className="relative z-10 w-full max-w-[1550px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16 text-center">
           
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-xs sm:text-[13px] font-extrabold tracking-widest text-[#005c30] uppercase mb-4 shadow-2xs">
-            <span className="w-2 h-2 rounded-full bg-[#005c30]"></span>
-            <span>THE WAY WE WORK</span>
-          </div>
+          <ScrollReveal direction="up">
+            {/* Badge */}
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-xs sm:text-[13px] font-extrabold tracking-widest text-[#005c30] uppercase mb-4 shadow-2xs">
+              <span className="w-2 h-2 rounded-full bg-[#005c30]"></span>
+              <span>THE WAY WE WORK</span>
+            </div>
 
-          {/* Heading */}
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#111827] tracking-tight leading-[1.2] mb-12 sm:mb-14 font-['Manrope']">
-            Clear steps. <br className="hidden sm:inline" />
-            <span className="text-[#005c30]">Shared expectations.</span>
-          </h2>
+            {/* Heading */}
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#111827] tracking-tight leading-[1.2] mb-12 sm:mb-14 font-['Manrope']">
+              Clear steps. <br className="hidden sm:inline" />
+              <span className="text-[#005c30]">Shared expectations.</span>
+            </h2>
+          </ScrollReveal>
 
           {/* 4 Connected Cards Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-6 text-left relative">
             {workflowSteps.map((ws, i) => (
-              <div
+              <ScrollReveal
                 key={i}
-                className="bg-white hover:bg-white rounded-none p-7 sm:p-8 border border-gray-100 hover:border-emerald-500/40 transition-all duration-300 hover:-translate-y-1.5 shadow-xl hover:shadow-2xl group flex flex-col justify-between"
+                direction={getGridDirection(i, 4)}
+                delay={i * 0.08}
+                className="h-full"
+              >
+              <div
+                className="h-full bg-white hover:bg-white rounded-none p-7 sm:p-8 border border-gray-100 hover:border-emerald-500/40 transition-all duration-300 hover:-translate-y-1.5 shadow-xl hover:shadow-2xl group flex flex-col justify-between"
               >
                 <div>
                   {/* Step Pill */}
@@ -444,6 +461,7 @@ export default function DigitalMarketing() {
 
                 <div className="mt-6 pt-2 w-8 h-1 rounded-full bg-transparent group-hover:bg-[#005c30] transition-all duration-300"></div>
               </div>
+              </ScrollReveal>
             ))}
           </div>
 
@@ -461,7 +479,7 @@ export default function DigitalMarketing() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             
             {/* LEFT COLUMN: Vertical Topic Nav Pill List */}
-            <div className="lg:col-span-4 space-y-2.5 bg-white p-3 sm:p-4 rounded-none border border-gray-200/80 shadow-xl">
+            <ScrollReveal direction="left" className="lg:col-span-4 space-y-2.5 bg-white p-3 sm:p-4 rounded-none border border-gray-200/80 shadow-xl">
               {topicsData.map((t, idx) => {
                 const isActive = activeTopic === idx;
                 return (
@@ -489,10 +507,10 @@ export default function DigitalMarketing() {
                   </button>
                 );
               })}
-            </div>
+            </ScrollReveal>
 
             {/* RIGHT COLUMN: Active Topic Content Display Card */}
-            <div className="lg:col-span-8 bg-white rounded-none p-8 sm:p-12 lg:p-14 border border-gray-200/80 shadow-xl">
+            <ScrollReveal direction="right" delay={0.1} className="lg:col-span-8 bg-white rounded-none p-8 sm:p-12 lg:p-14 border border-gray-200/80 shadow-xl">
               
               {/* Header Step Indicator & Accent Line */}
               <div className="flex items-center gap-4 mb-6">
@@ -545,7 +563,7 @@ export default function DigitalMarketing() {
                 </button>
               </div>
 
-            </div>
+            </ScrollReveal>
 
           </div>
 
@@ -564,6 +582,7 @@ export default function DigitalMarketing() {
             
             {/* Left Column: Heading & Ask our team CTA */}
             <div className="lg:col-span-4 text-left lg:sticky lg:top-32">
+              <ScrollReveal direction="left">
               <div className="inline-flex items-center gap-2 text-xs sm:text-[13px] font-extrabold tracking-widest text-[#005c30] uppercase mb-3">
                 <span className="w-2 h-2 rounded-full bg-[#005c30]"></span>
                 <span>GOOD QUESTIONS</span>
@@ -587,10 +606,11 @@ export default function DigitalMarketing() {
                   <ArrowRight className="w-3.5 h-3.5" />
                 </span>
               </Link>
+              </ScrollReveal>
             </div>
 
             {/* Right Column: 10 Numbered Accordion FAQ Items in Elevated Card */}
-            <div className="lg:col-span-8 bg-white rounded-none border border-gray-200/80 shadow-xl p-6 sm:p-8 md:p-10 divide-y divide-gray-100">
+            <ScrollReveal direction="right" delay={0.1} className="lg:col-span-8 bg-white rounded-none border border-gray-200/80 shadow-xl p-6 sm:p-8 md:p-10 divide-y divide-gray-100">
               {faqData.map((faq, idx) => {
                 const isOpen = openFaq === idx;
                 const formattedNum = String(idx + 1).padStart(2, "0");
@@ -626,7 +646,7 @@ export default function DigitalMarketing() {
                   </div>
                 );
               })}
-            </div>
+            </ScrollReveal>
 
           </div>
 

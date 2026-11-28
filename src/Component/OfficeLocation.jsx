@@ -1,4 +1,5 @@
 import { FaArrowRight } from "react-icons/fa";
+import ScrollReveal from "./ScrollReveal";
 
 export default function OfficeLocation() {
   // Exact GPS Coordinates for Central Complex, Near Doha Municipality, B Ring Rd, Doha, Qatar
@@ -13,7 +14,7 @@ export default function OfficeLocation() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 xl:gap-20 items-center">
           
           {/* LEFT COLUMN: Office Details */}
-          <div className="lg:col-span-5 text-left">
+          <ScrollReveal direction="left" className="lg:col-span-5 text-left">
             {/* Eyebrow Tag */}
             <div className="flex items-center gap-2 text-xs sm:text-sm font-bold tracking-wider uppercase text-[#076950] mb-3">
               <span className="w-2.5 h-2.5 rounded-full bg-[#076950]"></span>
@@ -93,10 +94,10 @@ export default function OfficeLocation() {
                 </span>
               </a>
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* RIGHT COLUMN: Google Map Card */}
-          <div className="lg:col-span-7 w-full">
+          <ScrollReveal direction="right" delay={0.1} className="lg:col-span-7 w-full">
             <div className="w-full h-[380px] sm:h-[440px] lg:h-[480px] rounded-xl overflow-hidden shadow-lg border border-gray-200/80 bg-gray-100 relative group">
               <iframe
                 title="Worknest Connect Office Location in Doha"
@@ -122,7 +123,7 @@ export default function OfficeLocation() {
                 </div>
               </div>
             </div>
-          </div>
+          </ScrollReveal>
 
         </div>
       </div>

@@ -11,6 +11,8 @@ import {
   Settings,
   ArrowRight,
 } from "lucide-react";
+import ScrollReveal from "./ScrollReveal";
+import { getGridDirection } from "../utils/scrollDirection";
 
 const FeaturedProjects = () => {
   const [selectedProject, setSelectedProject] = useState(null);
@@ -199,7 +201,7 @@ const FeaturedProjects = () => {
         <div className="w-full max-w-[1550px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16">
           
           {/* SECTION HEADER (MATCHING REFERENCE IMAGE) */}
-          <div className="mb-10 sm:mb-12 text-left">
+          <ScrollReveal direction="left" className="mb-10 sm:mb-12 text-left">
             {/* Sub-label */}
             <span className="text-[11px] sm:text-xs font-extrabold tracking-widest text-[#ea3829] uppercase mb-2 block">
               OUR PORTFOLIO
@@ -218,15 +220,20 @@ const FeaturedProjects = () => {
               <span>View All Projects</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
-          </div>
+          </ScrollReveal>
 
           {/* 6 PROJECTS GRID (3 COLUMNS X 2 ROWS) */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 lg:gap-8">
-            {projects.map((project) => (
-              <div
+            {projects.map((project, idx) => (
+              <ScrollReveal
                 key={project.id}
-                className="group bg-white rounded-2xl overflow-hidden border border-gray-200/70 shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1.5 flex flex-col"
+                direction={getGridDirection(idx, 3)}
+                delay={(idx % 3) * 0.08}
+                className="h-full"
               >
+                <div
+                  className="h-full group bg-white rounded-2xl overflow-hidden border border-gray-200/70 shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1.5 flex flex-col"
+                >
                 {/* TOP: Device Mockup / Screenshot Showcase */}
                 <div
                   onClick={() => openProjectModal(project)}
@@ -271,7 +278,8 @@ const FeaturedProjects = () => {
                     View project
                   </button>
                 </div>
-              </div>
+                </div>
+              </ScrollReveal>
             ))}
           </div>
 

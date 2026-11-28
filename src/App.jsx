@@ -1,4 +1,5 @@
 import "./App.css";
+import { MotionConfig } from "framer-motion";
 import { TranslateProvider } from "./Component/GoogleTranslateProvider";
 import SidebarText from "./Component/Lebal";
 import Navbar from "./Component/Navbar";
@@ -24,7 +25,7 @@ function App() {
   }, [location]);
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <TranslateProvider>
         <ScrollToTopOnRoute />
         <SidebarText />
@@ -32,7 +33,7 @@ function App() {
         <Router />
         <ScrollToTopButton />
       </TranslateProvider>
-    </>
+    </MotionConfig>
   );
 }
 

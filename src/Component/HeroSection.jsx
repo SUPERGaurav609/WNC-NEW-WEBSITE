@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
+import ScrollReveal from "./ScrollReveal";
 
 export default function HeroSection() {
   const [currentProject, setCurrentProject] = useState(0);
@@ -119,7 +120,8 @@ export default function HeroSection() {
       {/* MAIN CONTAINER (Aligned with Navbar edges) */}
       <div className="relative w-full max-w-[1550px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 xl:gap-12 items-center z-10 px-4 sm:px-6 lg:px-8">
         {/* LEFT COLUMN: HERO HEADLINE, SUBHEAD & CTAs */}
-        <div className="lg:col-span-7 flex flex-col items-start text-left">
+        <ScrollReveal direction="left" className="lg:col-span-7">
+          <div className="flex flex-col items-start text-left">
           {/* Main H1 Headline (Matching Project.jsx Typography & Font Size) */}
           <h1 className="text-3xl sm:text-4xl md:text-[42px] lg:text-5xl font-extrabold leading-[1.15] tracking-tight mb-5 drop-shadow-sm text-white font-['Manrope'] max-w-2xl">
             Smart Digital Solutions,{" "}
@@ -163,14 +165,16 @@ export default function HeroSection() {
               <span className="text-emerald-400 font-bold text-sm sm:text-base">✓</span> Ongoing support after launch
             </span>
           </div>
-        </div>
+          </div>
+        </ScrollReveal>
 
         {/* RIGHT COLUMN: INTERACTIVE PROJECT SHOWCASE CARD (Artisans Reference & Mobile Optimized) */}
-        <div
-          className="lg:col-span-5 w-full flex justify-center lg:justify-end mt-4 lg:mt-0"
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
-        >
+        <ScrollReveal direction="right" delay={0.1} className="lg:col-span-5 w-full mt-4 lg:mt-0">
+          <div
+            className="w-full flex justify-center lg:justify-end"
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+          >
           <div className="w-full max-w-md sm:max-w-lg lg:max-w-xl bg-white rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 lg:p-6 shadow-2xl text-gray-900 border border-white/40 transition-transform duration-300 hover:shadow-[0_25px_60px_-15px_rgba(0,0,0,0.3)]">
             {/* SCREEN / DESKTOP MOCKUP */}
             <div className="relative rounded-xl sm:rounded-2xl overflow-hidden bg-gray-950 border-[4px] sm:border-[6px] border-gray-900 shadow-inner aspect-[16/10] group">
@@ -258,7 +262,8 @@ export default function HeroSection() {
               </p>
             </div>
           </div>
-        </div>
+          </div>
+        </ScrollReveal>
       </div>
     </section>
   );

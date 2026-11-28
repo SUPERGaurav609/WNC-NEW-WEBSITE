@@ -15,6 +15,7 @@ import axios from "axios";
 import ContactSection from "../Component/GetDemoComponent";
 import TransformBussnation from "../Component/TransformBussnation";
 import { Link } from "react-router-dom";
+import ScrollReveal from "../Component/ScrollReveal";
 const DemoPage = () => {
   const api_url = import.meta.env.VITE_API_URL;
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -128,7 +129,7 @@ const DemoPage = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             
             {/* LEFT COLUMN: Badge, Heading, Subtext, Buttons & Stats */}
-            <div className="lg:col-span-7 text-left">
+            <ScrollReveal direction="left" className="lg:col-span-7 text-left">
               {/* Tag / Badge Pill */}
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-white text-[10px] sm:text-[11px] font-bold tracking-wider uppercase mb-4 shadow-sm">
                 <span className="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
@@ -182,10 +183,10 @@ const DemoPage = () => {
                   <div className="text-[11px] sm:text-xs text-emerald-100/80 font-medium mt-0.5">Team Experts</div>
                 </div>
               </div>
-            </div>
+            </ScrollReveal>
 
             {/* RIGHT COLUMN: White Floating "Why Book a Demo?" Card */}
-            <div className="lg:col-span-5 w-full">
+            <ScrollReveal direction="right" delay={0.1} className="lg:col-span-5 w-full">
               <div className="bg-white rounded-xl p-5 sm:p-6 shadow-xl border border-white/40 text-gray-800 transition-transform duration-300 hover:shadow-black/20">
                 <div className="mb-4">
                   <h3 className="text-xl sm:text-2xl font-extrabold text-[#0f172a] mb-1">
@@ -263,7 +264,7 @@ const DemoPage = () => {
                   </a>
                 </div>
               </div>
-            </div>
+            </ScrollReveal>
 
           </div>
         </div>

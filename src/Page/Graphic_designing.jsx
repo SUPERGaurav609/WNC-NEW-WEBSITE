@@ -14,6 +14,8 @@ import {
 } from "lucide-react";
 import Footer from "../Component/Footer";
 import TransformBussnation from "../Component/TransformBussnation";
+import ScrollReveal from "../Component/ScrollReveal";
+import { getGridDirection } from "../utils/scrollDirection";
 
 export default function GraphicDesign() {
   // State for Topics Navigator (5 topics matching screenshot 2)
@@ -247,7 +249,7 @@ export default function GraphicDesign() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             
             {/* LEFT COLUMN: Breadcrumb, Badge, Heading, Subtitle & Buttons */}
-            <div className="lg:col-span-7 text-left">
+            <ScrollReveal direction="left" className="lg:col-span-7 text-left">
               {/* Tag / Badge Pill */}
               <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-white text-[11px] sm:text-xs font-bold tracking-wider uppercase mb-4 shadow-sm">
                 <span className="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
@@ -281,10 +283,10 @@ export default function GraphicDesign() {
                   See relevant work
                 </a>
               </div>
-            </div>
+            </ScrollReveal>
 
             {/* RIGHT COLUMN: Mockup Image Card (Sharp corner radius none + shadow) */}
-            <div className="lg:col-span-5 w-full">
+            <ScrollReveal direction="right" delay={0.1} className="lg:col-span-5 w-full">
               <div className="relative group">
                 <div className="absolute -inset-2 bg-gradient-to-tr from-emerald-400/25 via-teal-300/20 to-transparent rounded-none blur-2xl pointer-events-none group-hover:scale-105 transition-transform duration-500"></div>
 
@@ -302,7 +304,7 @@ export default function GraphicDesign() {
                   </div>
                 </div>
               </div>
-            </div>
+            </ScrollReveal>
 
           </div>
         </div>
@@ -317,23 +319,30 @@ export default function GraphicDesign() {
 
         <div className="relative z-10 w-full max-w-[1550px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16 text-center">
           
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-xs sm:text-[13px] font-extrabold tracking-widest text-[#005c30] uppercase mb-4 shadow-2xs">
-            <span className="w-2 h-2 rounded-full bg-[#005c30] animate-pulse"></span>
-            <span>INCLUDED IN THE SCOPE DISCUSSION</span>
-          </div>
+          <ScrollReveal direction="up">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-xs sm:text-[13px] font-extrabold tracking-widest text-[#005c30] uppercase mb-4 shadow-2xs">
+              <span className="w-2 h-2 rounded-full bg-[#005c30] animate-pulse"></span>
+              <span>INCLUDED IN THE SCOPE DISCUSSION</span>
+            </div>
 
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#111827] tracking-tight leading-[1.2] max-w-2xl mx-auto mb-12 sm:mb-14 font-['Manrope']">
-            What&apos;s included <br className="hidden sm:inline" />
-            in your <span className="text-[#005c30]">project scope?</span>
-          </h2>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-[#111827] tracking-tight leading-[1.2] max-w-2xl mx-auto mb-12 sm:mb-14 font-['Manrope']">
+              What&apos;s included <br className="hidden sm:inline" />
+              in your <span className="text-[#005c30]">project scope?</span>
+            </h2>
+          </ScrollReveal>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 text-left">
             {scopeItems.map((item, index) => {
               const IconComp = item.icon;
               return (
-                <div
+                <ScrollReveal
                   key={index}
-                  className="bg-white rounded-lg p-7 sm:p-9 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 group border border-gray-200/80 hover:border-emerald-500/40 relative overflow-hidden flex flex-col justify-between"
+                  direction={getGridDirection(index, 3)}
+                  delay={index * 0.08}
+                  className="h-full"
+                >
+                <div
+                  className="h-full bg-white rounded-lg p-7 sm:p-9 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 group border border-gray-200/80 hover:border-emerald-500/40 relative overflow-hidden flex flex-col justify-between"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-6">
@@ -356,6 +365,7 @@ export default function GraphicDesign() {
 
                   <div className="mt-6 pt-2 w-8 h-1 rounded-full bg-transparent group-hover:bg-[#076950] transition-all duration-300"></div>
                 </div>
+                </ScrollReveal>
               );
             })}
           </div>
@@ -370,7 +380,7 @@ export default function GraphicDesign() {
       <section id="portfolio" className="py-20 sm:py-24 lg:py-28 bg-white border-b border-gray-200/80">
         <div className="w-full max-w-[1550px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16">
           
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12 sm:mb-16">
+          <ScrollReveal direction="up" className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12 sm:mb-16">
             <div className="text-left">
               <div className="inline-flex items-center gap-2 text-xs sm:text-[13px] font-extrabold tracking-widest text-[#076950] uppercase mb-3">
                 <span className="w-2 h-2 rounded-full bg-[#076950]"></span>
@@ -392,14 +402,14 @@ export default function GraphicDesign() {
                 <ArrowRight className="w-3.5 h-3.5" />
               </span>
             </Link>
-          </div>
+          </ScrollReveal>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
             {portfolioItems.map((proj, idx) => (
+              <ScrollReveal key={idx} direction={getGridDirection(idx, 2)} delay={idx * 0.08} className="h-full">
               <Link
-                key={idx}
                 to={proj.link}
-                className="group cursor-pointer block text-left"
+                className="group cursor-pointer block text-left h-full"
               >
                 <div className="relative aspect-[16/10] rounded-lg overflow-hidden bg-gray-100 mb-5 shadow-md group-hover:shadow-2xl transition-all duration-500">
                   <img
@@ -428,6 +438,7 @@ export default function GraphicDesign() {
                   </span>
                 </div>
               </Link>
+              </ScrollReveal>
             ))}
           </div>
 
@@ -443,24 +454,31 @@ export default function GraphicDesign() {
         
         <div className="relative z-10 w-full max-w-[1550px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16 text-center">
           
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 text-xs sm:text-[13px] font-extrabold tracking-widest text-[#e84c3d] uppercase mb-3">
-            <span className="w-2 h-2 rounded-full bg-[#e84c3d]"></span>
-            <span>THE WAY WE WORK</span>
-          </div>
+          <ScrollReveal direction="up">
+            {/* Badge */}
+            <div className="inline-flex items-center gap-2 text-xs sm:text-[13px] font-extrabold tracking-widest text-[#e84c3d] uppercase mb-3">
+              <span className="w-2 h-2 rounded-full bg-[#e84c3d]"></span>
+              <span>THE WAY WE WORK</span>
+            </div>
 
-          {/* Heading */}
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight leading-[1.2] mb-12 sm:mb-14 font-['Manrope']">
-            Clear steps. <br className="hidden sm:inline" />
-            <span className="text-emerald-400">Shared expectations.</span>
-          </h2>
+            {/* Heading */}
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight leading-[1.2] mb-12 sm:mb-14 font-['Manrope']">
+              Clear steps. <br className="hidden sm:inline" />
+              <span className="text-emerald-400">Shared expectations.</span>
+            </h2>
+          </ScrollReveal>
 
           {/* 4 Connected Cards Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-6 text-left relative">
             {workflowSteps.map((ws, i) => (
-              <div
+              <ScrollReveal
                 key={i}
-                className="bg-[#0b3328] hover:bg-[#0e3c2f] rounded-lg p-7 sm:p-8 border border-emerald-800/40 transition-all duration-300 hover:-translate-y-1.5 shadow-lg group flex flex-col justify-between"
+                direction={getGridDirection(i, 4)}
+                delay={i * 0.08}
+                className="h-full"
+              >
+              <div
+                className="h-full bg-[#0b3328] hover:bg-[#0e3c2f] rounded-lg p-7 sm:p-8 border border-emerald-800/40 transition-all duration-300 hover:-translate-y-1.5 shadow-lg group flex flex-col justify-between"
               >
                 <div>
                   <div className="w-10 h-10 rounded-md bg-[#005c30] text-white font-extrabold text-xs flex items-center justify-center mb-6 shadow-md">
@@ -476,6 +494,7 @@ export default function GraphicDesign() {
                   </p>
                 </div>
               </div>
+              </ScrollReveal>
             ))}
           </div>
 
@@ -491,7 +510,7 @@ export default function GraphicDesign() {
         <div className="w-full max-w-[1550px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16">
           
           {/* Section Header */}
-          <div className="text-center max-w-2xl mx-auto mb-14 sm:mb-18">
+          <ScrollReveal direction="up" className="text-center max-w-2xl mx-auto mb-14 sm:mb-18">
             <div className="inline-flex items-center gap-2 text-xs sm:text-[13px] font-extrabold tracking-widest text-[#e84c3d] uppercase mb-3">
               <span className="w-2 h-2 rounded-full bg-[#e84c3d]"></span>
               <span>EXPLORE THE DETAILS</span>
@@ -504,12 +523,12 @@ export default function GraphicDesign() {
             <p className="text-sm sm:text-base text-gray-500 font-normal">
               A short guide to our graphic design services for businesses in Qatar. Pick a topic to read more.
             </p>
-          </div>
+          </ScrollReveal>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             
             {/* LEFT COLUMN: Vertical 5 Topics Nav Pill List */}
-            <div className="lg:col-span-4 space-y-2.5 bg-white p-3 sm:p-4 rounded-lg border border-gray-200/80 shadow-md">
+            <ScrollReveal direction="left" className="lg:col-span-4 space-y-2.5 bg-white p-3 sm:p-4 rounded-lg border border-gray-200/80 shadow-md">
               {topicsData.map((t, idx) => {
                 const isActive = activeTopic === idx;
                 return (
@@ -537,10 +556,10 @@ export default function GraphicDesign() {
                   </button>
                 );
               })}
-            </div>
+            </ScrollReveal>
 
             {/* RIGHT COLUMN: Active Topic Content Display Card */}
-            <div className="lg:col-span-8 bg-white rounded-lg p-8 sm:p-12 lg:p-14 border border-gray-200/80 shadow-xl">
+            <ScrollReveal direction="right" delay={0.1} className="lg:col-span-8 bg-white rounded-lg p-8 sm:p-12 lg:p-14 border border-gray-200/80 shadow-xl">
               
               {/* Header Step Indicator & Accent Line */}
               <div className="flex items-center gap-4 mb-6">
@@ -593,7 +612,7 @@ export default function GraphicDesign() {
                 </button>
               </div>
 
-            </div>
+            </ScrollReveal>
 
           </div>
 
@@ -610,7 +629,7 @@ export default function GraphicDesign() {
           
           <div className="bg-white rounded-lg p-8 sm:p-12 lg:p-16 border border-gray-200/90 shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
             
-            <div className="lg:col-span-6 text-left">
+            <ScrollReveal direction="left" className="lg:col-span-6 text-left">
               <div className="text-xs sm:text-[13px] font-extrabold uppercase tracking-widest text-[#076950] mb-3">
                 BEFORE YOU REQUEST A PROPOSAL
               </div>
@@ -631,9 +650,9 @@ export default function GraphicDesign() {
                 <span>Discuss the scope</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
-            </div>
+            </ScrollReveal>
 
-            <div className="lg:col-span-6 bg-[#f8faf8] rounded-md p-8 sm:p-10 border border-gray-200/70 shadow-sm">
+            <ScrollReveal direction="right" delay={0.1} className="lg:col-span-6 bg-[#f8faf8] rounded-md p-8 sm:p-10 border border-gray-200/70 shadow-sm">
               <h3 className="text-xl sm:text-2xl font-extrabold text-[#111827] mb-2 leading-snug">
                 What shapes your quote
               </h3>
@@ -658,7 +677,7 @@ export default function GraphicDesign() {
               <p className="text-xs text-gray-400 font-medium">
                 Scope, cost and timeline are confirmed in your proposal.
               </p>
-            </div>
+            </ScrollReveal>
 
           </div>
 
@@ -677,6 +696,7 @@ export default function GraphicDesign() {
             
             {/* Left Column: Heading & Ask our team CTA */}
             <div className="lg:col-span-4 text-left lg:sticky lg:top-32">
+              <ScrollReveal direction="left">
               <div className="inline-flex items-center gap-2 text-xs sm:text-[13px] font-extrabold tracking-widest text-[#e84c3d] uppercase mb-3">
                 <span className="w-2 h-2 rounded-full bg-[#e84c3d]"></span>
                 <span>GOOD QUESTIONS</span>
@@ -700,10 +720,11 @@ export default function GraphicDesign() {
                   <ArrowRight className="w-3.5 h-3.5" />
                 </span>
               </Link>
+              </ScrollReveal>
             </div>
 
             {/* Right Column: 10 Numbered Accordion FAQ Items in Card */}
-            <div className="lg:col-span-8 bg-white rounded-lg border border-gray-200/90 shadow-xl p-6 sm:p-8 divide-y divide-gray-100">
+            <ScrollReveal direction="right" delay={0.1} className="lg:col-span-8 bg-white rounded-lg border border-gray-200/90 shadow-xl p-6 sm:p-8 divide-y divide-gray-100">
               {faqData.map((faq, idx) => {
                 const isOpen = openFaq === idx;
                 const formattedNum = String(idx + 1).padStart(2, "0");
@@ -739,7 +760,7 @@ export default function GraphicDesign() {
                   </div>
                 );
               })}
-            </div>
+            </ScrollReveal>
 
           </div>
 

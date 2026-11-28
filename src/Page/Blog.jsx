@@ -4,6 +4,8 @@ import axios from "axios";
 import { motion, AnimatePresence } from "framer-motion";
 import Footer from "../Component/Footer";
 import TransformBussnation from "../Component/TransformBussnation";
+import ScrollReveal from "../Component/ScrollReveal";
+import { getGridDirection } from "../utils/scrollDirection";
 import {
   ArrowUpRight,
   Search,
@@ -495,7 +497,7 @@ export default function Blog() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             
             {/* LEFT COLUMN: Badge, Heading, Subtitle & Action Buttons */}
-            <div className="lg:col-span-7 text-left">
+            <ScrollReveal direction="left" className="lg:col-span-7 text-left">
               <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-white text-[11px] sm:text-xs font-bold tracking-wider uppercase mb-5 shadow-sm">
                 <span className="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
                 <span>IDEAS &amp; INSIGHTS</span>
@@ -525,10 +527,10 @@ export default function Blog() {
                   Discuss your project
                 </Link>
               </div>
-            </div>
+            </ScrollReveal>
 
             {/* RIGHT COLUMN: Featured Article Card */}
-            <div className="lg:col-span-5 w-full flex justify-center lg:justify-end">
+            <ScrollReveal direction="right" delay={0.1} className="lg:col-span-5 w-full flex justify-center lg:justify-end">
               <div className="relative w-full max-w-[420px] group">
                 <div className="absolute -inset-2 bg-gradient-to-tr from-emerald-400/25 via-teal-300/20 to-transparent rounded-3xl blur-2xl pointer-events-none group-hover:scale-105 transition-transform duration-500"></div>
 
@@ -582,7 +584,7 @@ export default function Blog() {
                   </div>
                 </div>
               </div>
-            </div>
+            </ScrollReveal>
 
           </div>
         </div>
@@ -692,7 +694,7 @@ export default function Blog() {
           {/* 5. 3-COLUMN EDITORIAL BLOG CARDS GRID (EXACT MATCH TO REFERENCE IMAGE) */}
           {!loading && !error && (filtered?.length || 0) > 0 && (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10">
-              {filtered.map((blog) => {
+              {filtered.map((blog, idx) => {
                 const rawDesc = blog.description
                   ?.replace(/<[^>]*>/g, " ")
                   ?.replace(/&[a-z]+;/gi, " ")
@@ -706,10 +708,15 @@ export default function Blog() {
                 const imageSrc = blog.image?.length > 0 ? getImageUrl(blog.image) : "/blog-featured-artisan.jpg";
 
                 return (
-                  <article
+                  <ScrollReveal
                     key={blog._id}
+                    direction={getGridDirection(idx, 3)}
+                    delay={(idx % 3) * 0.08}
+                    className="h-full"
+                  >
+                  <article
                     onClick={() => setSelectedBlog(blog._id)}
-                    className="group cursor-pointer flex flex-col text-left transition-all duration-300"
+                    className="h-full group cursor-pointer flex flex-col text-left transition-all duration-300"
                   >
                     {/* Top: Image Container with Smooth Rounded Corners & Floating Accent Arrow */}
                     <div className="relative aspect-[16/10] rounded-2xl sm:rounded-3xl overflow-hidden bg-gray-100 mb-5 shadow-xs group-hover:shadow-xl transition-all duration-500">
@@ -754,6 +761,7 @@ export default function Blog() {
                       <span>{readTime}</span>
                     </div>
                   </article>
+                  </ScrollReveal>
                 );
               })}
             </div>

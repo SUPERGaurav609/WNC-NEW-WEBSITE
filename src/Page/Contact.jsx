@@ -20,6 +20,7 @@ import {
 } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import axios from "axios";
+import ScrollReveal from "../Component/ScrollReveal";
 
 export default function ContactHeader() {
   const [formData, setFormData] = useState({
@@ -143,7 +144,7 @@ export default function ContactHeader() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
             
             {/* LEFT COLUMN: Badge, Heading, Subtext & Action Buttons */}
-            <div className="lg:col-span-7 text-left">
+            <ScrollReveal direction="left" className="lg:col-span-7 text-left">
               {/* Tag / Badge Pill */}
               <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-white text-[11px] sm:text-xs font-bold tracking-wider uppercase mb-6 shadow-sm">
                 <span className="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
@@ -181,10 +182,10 @@ export default function ContactHeader() {
                   Talk on WhatsApp
                 </a>
               </div>
-            </div>
+            </ScrollReveal>
 
             {/* RIGHT COLUMN: White Floating Contact Info Card */}
-            <div className="lg:col-span-5 w-full">
+            <ScrollReveal direction="right" delay={0.1} className="lg:col-span-5 w-full">
               <div className="bg-white rounded-3xl sm:rounded-[2.2rem] p-5 sm:p-7 shadow-2xl border border-white/40 text-gray-800 transition-transform duration-300 hover:shadow-black/20">
                 <div className="flex flex-col divide-y divide-gray-100">
                   
@@ -286,7 +287,7 @@ export default function ContactHeader() {
 
                 </div>
               </div>
-            </div>
+            </ScrollReveal>
 
           </div>
         </div>
@@ -304,7 +305,7 @@ export default function ContactHeader() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 xl:gap-20 items-start">
             
             {/* LEFT COLUMN: Steps & Guidance */}
-            <div className="lg:col-span-5">
+            <ScrollReveal direction="left" className="lg:col-span-5">
               {/* Eyebrow tag */}
               <div className="flex items-center gap-2 text-xs sm:text-sm font-bold tracking-wider uppercase text-[#076950] mb-3">
                 <span className="w-2 h-2 rounded-full bg-[#076950]"></span>
@@ -383,10 +384,10 @@ export default function ContactHeader() {
                   </span>
                 </a>
               </div>
-            </div>
+            </ScrollReveal>
 
             {/* RIGHT COLUMN: Project Enquiry Form Card */}
-            <div className="lg:col-span-7 w-full">
+            <ScrollReveal direction="right" delay={0.1} className="lg:col-span-7 w-full">
               <div className="bg-white rounded-xl p-6 sm:p-8 md:p-10 lg:p-12 shadow-lg border border-gray-100">
                 <div className="mb-8">
                   <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0f172a] mb-2">
@@ -515,7 +516,7 @@ export default function ContactHeader() {
                   </div>
                 </form>
               </div>
-            </div>
+            </ScrollReveal>
 
           </div>
         </div>

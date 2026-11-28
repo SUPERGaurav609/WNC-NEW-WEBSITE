@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { FaArrowRight, FaPlus } from "react-icons/fa";
+import ScrollReveal from "./ScrollReveal";
 
 export default function ContactFAQ() {
   const [openIndex, setOpenIndex] = useState(0); // First item open by default
@@ -47,7 +48,7 @@ export default function ContactFAQ() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 xl:gap-20 items-start">
           
           {/* LEFT COLUMN: Section Title, Subtitle & Action */}
-          <div className="lg:col-span-5 text-left">
+          <ScrollReveal direction="left" className="lg:col-span-5 text-left">
             {/* Eyebrow Tag */}
             <div className="flex items-center gap-2 text-xs sm:text-sm font-bold tracking-wider uppercase text-[#076950] mb-3">
               <span className="w-2.5 h-2.5 rounded-full bg-[#076950]"></span>
@@ -82,10 +83,10 @@ export default function ContactFAQ() {
                 </span>
               </a>
             </div>
-          </div>
+          </ScrollReveal>
 
           {/* RIGHT COLUMN: Accordion FAQ List */}
-          <div className="lg:col-span-7 w-full">
+          <ScrollReveal direction="right" delay={0.1} className="lg:col-span-7 w-full">
             <div className="border-t border-gray-200/90 divide-y divide-gray-200/90">
               {faqs.map((faq, index) => {
                 const isOpen = openIndex === index;
@@ -137,7 +138,7 @@ export default function ContactFAQ() {
                 );
               })}
             </div>
-          </div>
+          </ScrollReveal>
 
         </div>
       </div>

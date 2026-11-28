@@ -12,6 +12,7 @@ import {
   ShieldCheck,
   ArrowRight,
 } from "lucide-react";
+import ScrollReveal from "./ScrollReveal";
 
 export default function Services() {
   const leftServices = [
@@ -90,7 +91,7 @@ export default function Services() {
       <div className="w-full max-w-[1550px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16 relative z-10">
         
         {/* HEADER SECTION (ARTISANS REFERENCE STYLE) */}
-        <div className="text-center mb-12 sm:mb-16">
+        <ScrollReveal direction="up" className="text-center mb-12 sm:mb-16">
           {/* Badge */}
           <div className="inline-flex items-center gap-2 text-emerald-400 text-xs sm:text-sm font-bold tracking-widest uppercase mb-3">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -106,7 +107,7 @@ export default function Services() {
           <p className="text-sm sm:text-base md:text-lg text-emerald-100/70 max-w-xl mx-auto leading-relaxed">
             Choose the expertise you need. We&apos;ll help you shape the scope.
           </p>
-        </div>
+        </ScrollReveal>
 
         {/* 2-COLUMN SERVICES GRID */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-8 xl:gap-x-14">
@@ -114,8 +115,8 @@ export default function Services() {
           {/* COLUMN 1 */}
           <div className="flex flex-col">
             {leftServices.map((service, index) => (
+              <ScrollReveal key={index} direction="left" delay={index * 0.06}>
               <Link
-                key={index}
                 to={service.link}
                 className="group relative flex items-center justify-between py-5 sm:py-6 px-3 sm:px-5 border-b border-white/10 transition-all duration-300 hover:bg-white/[0.04] hover:border-t-2 hover:border-t-emerald-400 -mt-[1px] rounded-lg sm:rounded-none"
               >
@@ -140,14 +141,15 @@ export default function Services() {
                   <ArrowRight className="w-4 h-4 transform group-hover:translate-x-0.5 transition-transform duration-200" />
                 </div>
               </Link>
+              </ScrollReveal>
             ))}
           </div>
 
           {/* COLUMN 2 */}
           <div className="flex flex-col">
             {rightServices.map((service, index) => (
+              <ScrollReveal key={index} direction="right" delay={index * 0.06}>
               <Link
-                key={index}
                 to={service.link}
                 className="group relative flex items-center justify-between py-5 sm:py-6 px-3 sm:px-5 border-b border-white/10 transition-all duration-300 hover:bg-white/[0.04] hover:border-t-2 hover:border-t-emerald-400 -mt-[1px] rounded-lg sm:rounded-none"
               >
@@ -172,6 +174,7 @@ export default function Services() {
                   <ArrowRight className="w-4 h-4 transform group-hover:translate-x-0.5 transition-transform duration-200" />
                 </div>
               </Link>
+              </ScrollReveal>
             ))}
           </div>
 

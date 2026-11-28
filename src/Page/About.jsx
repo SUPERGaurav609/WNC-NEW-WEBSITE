@@ -7,6 +7,7 @@ import OrgChart from "../Component/Orgchart";
 import AboutOverview from "../Component/AboutOverview";
 import WorkingTogether from "../Component/WorkingTogether";
 import AboutBrands from "../Component/AboutBrands";
+import ScrollReveal from "../Component/ScrollReveal";
 
 const AboutUs = () => {
   return (
@@ -78,7 +79,7 @@ const AboutUs = () => {
 
         {/* MAIN HERO CONTENT CONTAINER */}
         <div className="relative z-10 w-full max-w-[1550px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16">
-          <div className="max-w-3xl text-left">
+          <ScrollReveal direction="left" className="max-w-3xl text-left">
             {/* Pill Badge */}
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/12 backdrop-blur-md border border-white/20 text-white text-[11px] sm:text-xs font-bold tracking-wider uppercase mb-6 shadow-sm">
               <span className="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
@@ -114,7 +115,7 @@ const AboutUs = () => {
               </a>
             </div>
 
-          </div>
+          </ScrollReveal>
         </div>
       </header>
 

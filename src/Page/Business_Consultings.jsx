@@ -21,6 +21,8 @@ import {
 } from "lucide-react";
 import Footer from "../Component/Footer";
 import TransformBussnation from "../Component/TransformBussnation";
+import ScrollReveal from "../Component/ScrollReveal";
+import { getGridDirection } from "../utils/scrollDirection";
 
 export default function BusinessConsulting() {
   // State for Topics Navigator (5 topics)
@@ -350,7 +352,7 @@ export default function BusinessConsulting() {
         <div className="relative z-10 w-full max-w-[1550px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             {/* Left Content Column */}
-            <div className="lg:col-span-7 text-left">
+            <ScrollReveal direction="left" className="lg:col-span-7 text-left">
               {/* Tag / Badge Pill */}
               <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 text-white text-[11px] sm:text-xs font-bold tracking-wider uppercase mb-5 shadow-sm">
                 <span className="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
@@ -385,10 +387,10 @@ export default function BusinessConsulting() {
                   Explore practice areas
                 </a>
               </div>
-            </div>
+            </ScrollReveal>
 
             {/* Right Mockup Card Column (Sharp corner radius none + shadow) */}
-            <div className="lg:col-span-5 flex justify-center lg:justify-end w-full">
+            <ScrollReveal direction="right" delay={0.1} className="lg:col-span-5 flex justify-center lg:justify-end w-full">
               <div className="relative w-full max-w-[540px] group">
                 <div className="absolute -inset-2 bg-gradient-to-tr from-emerald-400/25 via-teal-300/20 to-transparent rounded-none blur-2xl pointer-events-none group-hover:scale-105 transition-transform duration-500"></div>
 
@@ -446,7 +448,7 @@ export default function BusinessConsulting() {
                   </div>
                 </div>
               </div>
-            </div>
+            </ScrollReveal>
           </div>
         </div>
       </header>
@@ -457,7 +459,7 @@ export default function BusinessConsulting() {
       <section className="py-16 sm:py-24 bg-[#f8faf9] relative">
         <div className="w-full max-w-[1550px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16">
           {/* Section Header */}
-          <div className="text-center max-w-3xl mx-auto mb-14">
+          <ScrollReveal direction="up" className="text-center max-w-3xl mx-auto mb-14">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100/70 text-[#076950] text-xs font-bold uppercase tracking-wider mb-4">
               <span className="w-1.5 h-1.5 rounded-full bg-[#076950]" />
               INCLUDED IN THE SCOPE DISCUSSION
@@ -465,16 +467,21 @@ export default function BusinessConsulting() {
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">
               What's included in your project scope?
             </h2>
-          </div>
+          </ScrollReveal>
 
           {/* 3 Scope Cards Grid */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
             {scopeItems.map((item, idx) => {
               const IconComponent = item.icon;
               return (
-                <div
+                <ScrollReveal
                   key={idx}
-                  className="bg-white rounded-none p-8 sm:p-10 border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-emerald-300/80 transition-all duration-300 flex flex-col justify-between group"
+                  direction={getGridDirection(idx, 3)}
+                  delay={idx * 0.08}
+                  className="h-full"
+                >
+                <div
+                  className="h-full bg-white rounded-none p-8 sm:p-10 border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-emerald-300/80 transition-all duration-300 flex flex-col justify-between group"
                 >
                   <div>
                     <div className="flex items-center justify-between mb-8">
@@ -493,6 +500,7 @@ export default function BusinessConsulting() {
                     </p>
                   </div>
                 </div>
+                </ScrollReveal>
               );
             })}
           </div>
@@ -504,7 +512,7 @@ export default function BusinessConsulting() {
       {/* ========================================================================= */}
       <section id="practices" className="py-20 bg-white border-t border-slate-100">
         <div className="w-full max-w-[1550px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+          <ScrollReveal direction="up" className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100/70 text-[#076950] text-xs font-bold uppercase tracking-wider mb-4">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#076950]" />
@@ -521,14 +529,14 @@ export default function BusinessConsulting() {
               <span>Request confidential advisory call</span>
               <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
             </Link>
-          </div>
+          </ScrollReveal>
 
           {/* Practice Areas Grid: 2x2 Structured Cards */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
             {showcasePractices.map((item, idx) => (
+              <ScrollReveal key={idx} direction={getGridDirection(idx, 2)} delay={(idx % 2) * 0.08} className="h-full">
               <div
-                key={idx}
-                className="bg-[#fcfdfd] rounded-none border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group"
+                className="h-full bg-[#fcfdfd] rounded-none border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group"
               >
                 {/* Illustration Frame */}
                 <div className="h-64 sm:h-72 w-full bg-linear-to-b from-slate-100/60 to-white flex items-center justify-center p-6 relative overflow-hidden border-b border-slate-100">
@@ -581,6 +589,7 @@ export default function BusinessConsulting() {
                   </div>
                 </div>
               </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>
@@ -596,7 +605,7 @@ export default function BusinessConsulting() {
 
         <div className="w-full max-w-[1550px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16 relative z-10">
           {/* Header */}
-          <div className="text-center max-w-3xl mx-auto mb-16">
+          <ScrollReveal direction="up" className="text-center max-w-3xl mx-auto mb-16">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-emerald-300 text-xs font-bold uppercase tracking-wider mb-4 border border-white/10">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
               THE WAY WE WORK
@@ -608,14 +617,14 @@ export default function BusinessConsulting() {
               A transparent, structured consulting process that navigates ministerial approvals efficiently
               and keeps your commercial launch firmly on track.
             </p>
-          </div>
+          </ScrollReveal>
 
           {/* 4 Process Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {workflowSteps.map((step, idx) => (
+              <ScrollReveal key={idx} direction={getGridDirection(idx, 4)} delay={idx * 0.08} className="h-full">
               <div
-                key={idx}
-                className="bg-white/5 hover:bg-white/10 rounded-none p-7 border border-white/10 transition-all duration-300 flex flex-col justify-between group"
+                className="h-full bg-white/5 hover:bg-white/10 rounded-none p-7 border border-white/10 transition-all duration-300 flex flex-col justify-between group"
               >
                 <div>
                   <div className="w-10 h-10 rounded-full bg-[#076950] text-emerald-200 text-xs font-bold font-mono flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-emerald-400 group-hover:text-slate-900 transition-all duration-300">
@@ -629,6 +638,7 @@ export default function BusinessConsulting() {
                   </p>
                 </div>
               </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>
@@ -639,7 +649,7 @@ export default function BusinessConsulting() {
       {/* ========================================================================= */}
       <section className="py-20 sm:py-28 bg-[#f8faf9] relative">
         <div className="w-full max-w-[1550px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16">
-          <div className="text-center max-w-3xl mx-auto mb-14">
+          <ScrollReveal direction="up" className="text-center max-w-3xl mx-auto mb-14">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100/70 text-[#076950] text-xs font-bold uppercase tracking-wider mb-4">
               <span className="w-1.5 h-1.5 rounded-full bg-[#076950]" />
               EXPLORE THE DETAILS
@@ -647,11 +657,11 @@ export default function BusinessConsulting() {
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">
               More about the service.
             </h2>
-          </div>
+          </ScrollReveal>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             {/* Left Nav Tabs */}
-            <div className="lg:col-span-4 flex flex-col space-y-2">
+            <ScrollReveal direction="left" className="lg:col-span-4 flex flex-col space-y-2">
               {topicsData.map((topic, idx) => {
                 const isActive = activeTopic === idx;
                 return (
@@ -675,10 +685,10 @@ export default function BusinessConsulting() {
                   </button>
                 );
               })}
-            </div>
+            </ScrollReveal>
 
             {/* Right Topic Details Card */}
-            <div className="lg:col-span-8 bg-white rounded-none p-8 sm:p-12 border border-slate-200/80 shadow-sm">
+            <ScrollReveal direction="right" delay={0.1} className="lg:col-span-8 bg-white rounded-none p-8 sm:p-12 border border-slate-200/80 shadow-sm">
               <div className="flex items-center justify-between pb-6 mb-6 border-b border-slate-100">
                 <span className="text-xs font-mono font-bold text-[#076950] uppercase tracking-wider">
                   CONSULTING PRACTICE BRIEF · {topicsData[activeTopic].id}
@@ -730,7 +740,7 @@ export default function BusinessConsulting() {
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
-            </div>
+            </ScrollReveal>
           </div>
         </div>
       </section>
@@ -743,7 +753,7 @@ export default function BusinessConsulting() {
           <div className="rounded-none bg-linear-to-br from-emerald-50/50 via-white to-slate-50 border border-slate-200/90 p-8 sm:p-12 lg:p-16">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
               {/* Left Column */}
-              <div className="lg:col-span-7">
+              <ScrollReveal direction="left" className="lg:col-span-7">
                 <span className="text-xs font-bold uppercase tracking-wider text-[#076950] mb-3 block">
                   BEFORE YOU REQUEST A PROPOSAL
                 </span>
@@ -761,10 +771,10 @@ export default function BusinessConsulting() {
                 >
                   Discuss the scope →
                 </Link>
-              </div>
+              </ScrollReveal>
 
               {/* Right Column: Quote Checklist */}
-              <div className="lg:col-span-5 bg-white rounded-none p-6 sm:p-8 border border-slate-200 shadow-sm">
+              <ScrollReveal direction="right" delay={0.1} className="lg:col-span-5 bg-white rounded-none p-6 sm:p-8 border border-slate-200 shadow-sm">
                 <h3 className="text-base sm:text-lg font-bold text-slate-900 mb-1">
                   What shapes your quote
                 </h3>
@@ -784,7 +794,7 @@ export default function BusinessConsulting() {
                 <div className="pt-4 border-t border-slate-100 text-[11px] text-slate-400">
                   Scope, government statutory fees, and timeline are confirmed in your proposal.
                 </div>
-              </div>
+              </ScrollReveal>
             </div>
           </div>
         </div>
@@ -795,7 +805,7 @@ export default function BusinessConsulting() {
       {/* ========================================================================= */}
       <section className="py-20 sm:py-28 bg-[#f8faf9] border-t border-slate-100">
         <div className="w-full max-w-[1550px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+          <ScrollReveal direction="up" className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100/70 text-[#076950] text-xs font-bold uppercase tracking-wider mb-4">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#076950]" />
@@ -812,15 +822,19 @@ export default function BusinessConsulting() {
               <span>Ask our corporate advisors</span>
               <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
             </Link>
-          </div>
+          </ScrollReveal>
 
           {/* Accordion List */}
           <div className="space-y-3">
             {faqItems.map((faq, idx) => {
               const isOpen = openFaq === idx;
               return (
-                <div
+                <ScrollReveal
                   key={idx}
+                  direction={idx % 2 === 0 ? "left" : "right"}
+                  delay={Math.min(idx * 0.03, 0.18)}
+                >
+                <div
                   className="bg-white rounded-none border border-slate-200/80 overflow-hidden transition-all duration-200"
                 >
                   <button
@@ -844,6 +858,7 @@ export default function BusinessConsulting() {
                     </div>
                   )}
                 </div>
+                </ScrollReveal>
               );
             })}
           </div>

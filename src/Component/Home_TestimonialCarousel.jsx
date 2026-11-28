@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight, Star } from "lucide-react";
+import ScrollReveal from "./ScrollReveal";
+import { getGridDirection } from "../utils/scrollDirection";
 
 export default function Testimonials() {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -107,14 +109,14 @@ export default function Testimonials() {
       <div className="w-full max-w-[1550px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-16 relative z-10">
         
         {/* HEADER SECTION (ARTISANS REFERENCE STYLE) */}
-        <div className="text-center mb-10 sm:mb-14">
+        <ScrollReveal direction="up" className="text-center mb-10 sm:mb-14">
           <span className="text-[11px] sm:text-xs font-extrabold tracking-widest text-[#ea3829] uppercase mb-2.5 block">
             TESTIMONIALS
           </span>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-[#111827] tracking-tight">
             What our clients say
           </h2>
-        </div>
+        </ScrollReveal>
 
         {/* 3-CARD CAROUSEL CONTAINER */}
         <div
@@ -125,15 +127,20 @@ export default function Testimonials() {
           {/* CARDS GRID */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
             {getVisibleReviews().map((item, index) => (
-              <div
+              <ScrollReveal
                 key={index}
-                className="
-                  bg-white rounded-2xl sm:rounded-3xl border border-gray-200/80
-                  p-6 sm:p-8 md:p-9 shadow-sm hover:shadow-xl
-                  transition-all duration-300 flex flex-col justify-between
-                  hover:-translate-y-1.5
-                "
+                direction={getGridDirection(index, 3)}
+                delay={index * 0.08}
+                className="h-full"
               >
+                <div
+                  className="
+                    h-full bg-white rounded-2xl sm:rounded-3xl border border-gray-200/80
+                    p-6 sm:p-8 md:p-9 shadow-sm hover:shadow-xl
+                    transition-all duration-300 flex flex-col justify-between
+                    hover:-translate-y-1.5
+                  "
+                >
                 <div>
                   {/* Red/Coral Quotation Mark (Matching Screenshot) */}
                   <div className="text-[#ea3829] text-3xl sm:text-4xl font-serif font-black leading-none mb-5 select-none">
@@ -175,7 +182,8 @@ export default function Testimonials() {
                     ))}
                   </div>
                 </div>
-              </div>
+                </div>
+              </ScrollReveal>
             ))}
           </div>
 
